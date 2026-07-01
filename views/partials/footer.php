@@ -42,7 +42,8 @@
       <p class="text-brass-400 text-xs uppercase tracking-wider mb-4"><?= e(t('footer.contactTitle')) ?></p>
       <ul class="space-y-2 text-sm text-mist/50">
         <li><?= e(config('contact.address_short')) ?></li>
-        <li><?= e(config('contact.phone')) ?></li>
+        <li>WA: <?= e(config('contact.whatsapp')) ?></li>
+        <li>Telp: <?= e(config('contact.phone')) ?></li>
         <li><?= e(config('contact.website')) ?></li>
       </ul>
     </div>

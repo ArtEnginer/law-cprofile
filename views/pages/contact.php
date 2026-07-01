@@ -1,6 +1,6 @@
 <?php
-$topics = $contentRepo->getTopics($lang);
-$formSuccess = isset($_GET['sent']) && $_GET['sent'] === '1';
+$currentLang = $lang ?? current_lang();
+$topics = $contentRepo->getTopics($currentLang);
 $formError = $_GET['error'] ?? null;
 $oldInput = $_SESSION['contact_form'] ?? [];
 unset($_SESSION['contact_form']);
@@ -72,88 +72,110 @@ require ROOT_PATH . '/views/partials/page-hero.php';
             </div>
         </div>
 
-        <!-- Form -->
-        <!-- Form -->
-<div class="lg:col-span-3 relative z-50 rounded-3xl p-8 md:p-10 reveal-r card">
+        <div class="lg:col-span-3 relative z-50 rounded-3xl p-8 md:p-10 reveal-r card">
 
-<form action="<?= url('kontak') ?>" method="post" class="grid sm:grid-cols-2 gap-5" id="contactForm">
-    <?= csrf_field() ?>
+            <form action="<?= url('kontak') ?>" method="post" class="grid sm:grid-cols-2 gap-5" id="contactForm">
+                <?= csrf_field() ?>
 
-    <div>
-        <label for="fName" class="text-mist/60 text-xs uppercase tracking-wider font-medium">
-            <?= e(t('form.name')) ?>
-        </label>
-        <input
-            id="fName"
-            name="name"
-            type="text"
-            required
-            value="<?= e($oldInput['name'] ?? '') ?>"
-            class="theme-input relative z-[9999] mt-2 w-full border border-white/10 bg-white/5 text-white rounded-xl px-4 py-3 text-sm"
-            placeholder="<?= e(t('form.placeholder.name')) ?>">
-    </div>
+                <div>
+                    <label for="fName" class="text-mist/60 text-xs uppercase tracking-wider font-medium">
+                        <?= e(t('form.name')) ?>
+                    </label>
+                    <input
+                        id="fName"
+                        name="name"
+                        type="text"
+                        required
+                        value="<?= e($oldInput['name'] ?? '') ?>"
+                        class="theme-input relative z-[9999] mt-2 w-full border border-white/10 bg-white/5 text-white rounded-xl px-4 py-3 text-sm"
+                        placeholder="<?= e(t('form.placeholder.name')) ?>">
+                </div>
 
-    <div>
-        <label for="fEmail" class="text-mist/60 text-xs uppercase tracking-wider font-medium">
-            <?= e(t('form.email')) ?>
-        </label>
-        <input
-            id="fEmail"
-            name="email"
-            type="email"
-            required
-            value="<?= e($oldInput['email'] ?? '') ?>"
-            class="theme-input relative z-[9999] mt-2 w-full border border-white/10 bg-white/5 text-white rounded-xl px-4 py-3 text-sm"
-            placeholder="<?= e(t('form.placeholder.email')) ?>">
-    </div>
+                <div>
+                    <label for="fWhatsapp" class="text-mist/60 text-xs uppercase tracking-wider font-medium">
+                        <?= e(t('form.whatsapp')) ?>
+                    </label>
+                    <input
+                        id="fWhatsapp"
+                        name="whatsapp"
+                        type="text"
+                        required
+                        value="<?= e($oldInput['whatsapp'] ?? '') ?>"
+                        class="theme-input relative z-[9999] mt-2 w-full border border-white/10 bg-white/5 text-white rounded-xl px-4 py-3 text-sm"
+                        placeholder="<?= e(t('form.placeholder.whatsapp')) ?>">
+                </div>
 
-    <div class="sm:col-span-2 relative z-[9999]">
-        <label for="fTopic" class="text-mist/60 text-xs uppercase tracking-wider font-medium">
-            <?= e(t('form.topic')) ?>
-        </label>
+                <div class="sm:col-span-2">
+                    <label for="fAddress" class="text-mist/60 text-xs uppercase tracking-wider font-medium">
+                        <?= e(t('form.address')) ?>
+                    </label>
+                    <textarea
+                        id="fAddress"
+                        name="address"
+                        rows="2"
+                        required
+                        class="theme-input relative z-[9999] mt-2 w-full border border-white/10 bg-white/5 text-white rounded-xl px-4 py-3 text-sm"
+                        placeholder="<?= e(t('form.placeholder.address')) ?>"><?= e($oldInput['address'] ?? '') ?></textarea>
+                </div>
 
-        <select
-            id="fTopic"
-            name="topic"
-            required
-            class="theme-input relative z-[9999] mt-2 w-full border border-white/10 bg-slate-900 text-white rounded-xl px-4 py-3 text-sm cursor-pointer">
+                <div class="sm:col-span-2">
+                    <label for="fTopic" class="text-mist/60 text-xs uppercase tracking-wider font-medium">
+                        <?= e(t('form.topic')) ?>
+                    </label>
 
-            <option value="">-- Pilih Topik --</option>
+                    <select
+                        id="fTopic"
+                        name="topic"
+                        required
+                        class="theme-input relative z-[9999] mt-2 w-full border border-white/10 bg-slate-900 text-white rounded-xl px-4 py-3 text-sm cursor-pointer">
+                        <option value="">-- <?= e(t('form.placeholder.topic')) ?> --</option>
+                        <?php foreach ($topics as $topic): ?>
+                            <option value="<?= e($topic) ?>" <?= ($oldInput['topic'] ?? '') === $topic ? 'selected' : '' ?>>
+                                <?= e($topic) ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
 
-            <?php foreach ($topics as $topic): ?>
-                <option
-                    value="<?= e($topic) ?>"
-                    <?= ($oldInput['topic'] ?? '') === $topic ? 'selected' : '' ?>>
-                    <?= e($topic) ?>
-                </option>
-            <?php endforeach; ?>
+                <div class="sm:col-span-2">
+                    <label for="fEmail" class="text-mist/60 text-xs uppercase tracking-wider font-medium">
+                        <?= e(t('form.email_optional')) ?>
+                    </label>
+                    <input
+                        id="fEmail"
+                        name="email"
+                        type="email"
+                        value="<?= e($oldInput['email'] ?? '') ?>"
+                        class="theme-input relative z-[9999] mt-2 w-full border border-white/10 bg-white/5 text-white rounded-xl px-4 py-3 text-sm"
+                        placeholder="<?= e(t('form.placeholder.email_optional')) ?>">
+                </div>
 
-        </select>
-    </div>
+                <div class="sm:col-span-2">
+                    <label for="fMessage" class="text-mist/60 text-xs uppercase tracking-wider font-medium">
+                        <?= e(t('form.message')) ?>
+                    </label>
 
-    <div class="sm:col-span-2">
-        <label for="fMessage" class="text-mist/60 text-xs uppercase tracking-wider font-medium">
-            <?= e(t('form.message')) ?>
-        </label>
+                    <textarea
+                        id="fMessage"
+                        name="message"
+                        rows="5"
+                        required
+                        class="theme-input relative z-[9999] mt-2 w-full border border-white/10 bg-white/5 text-white rounded-xl px-4 py-3 text-sm"
+                        placeholder="<?= e(t('form.placeholder.message')) ?>"><?= e($oldInput['message'] ?? '') ?></textarea>
+                </div>
 
-        <textarea
-            id="fMessage"
-            name="message"
-            rows="5"
-            required
-            class="theme-input relative z-[9999] mt-2 w-full border border-white/10 bg-white/5 text-white rounded-xl px-4 py-3 text-sm"
-            placeholder="<?= e(t('form.placeholder.message')) ?>"><?= e($oldInput['message'] ?? '') ?></textarea>
-    </div>
+                <div class="sm:col-span-2 flex flex-col gap-3">
+                    <button
+                        type="submit"
+                        class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-brass-500 hover:bg-brass-400 text-ink-950 px-7 py-3.5 rounded-full font-semibold">
+                        <?= e(t('form.submit_whatsapp')) ?>
+                    </button>
+                    <p class="text-xs text-mist/45 leading-relaxed">
+                        <?= e(t('form.note_whatsapp')) ?>
+                    </p>
+                </div>
 
-    <div class="sm:col-span-2">
-        <button
-            type="submit"
-            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-brass-500 hover:bg-brass-400 text-ink-950 px-7 py-3.5 rounded-full font-semibold">
-            <?= e(t('form.submit')) ?>
-        </button>
-    </div>
-
-</form>
-</div>
+            </form>
+        </div>
     </div>
 </section>

@@ -17,7 +17,6 @@ spl_autoload_register(function (string $class): void {
 });
 
 use App\Repositories\ContentRepository;
-use App\Services\ContactMailer;
 
 $routes = config('routes', []);
 $requestPath = trim(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?? '/', '/');
@@ -40,6 +39,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pageKey === 'contact') {
     }
 
     $name = trim((string) ($_POST['name'] ?? ''));
+    $whatsapp = trim((string) ($_POST['whatsapp'] ?? ''));
+    $address = trim((string) ($_POST['address'] ?? ''));
     $email = trim((string) ($_POST['email'] ?? ''));
     $topic = trim((string) ($_POST['topic'] ?? ''));
     $message = trim((string) ($_POST['message'] ?? ''));
@@ -50,7 +51,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pageKey === 'contact') {
         $errors[] = 'name';
     }
 
-    if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    if ($whatsapp === '' || mb_strlen($whatsapp) > 30) {
+        $errors[] = 'whatsapp';
+    }
+
+    if ($address === '' || mb_strlen($address) > 255) {
+        $errors[] = 'address';
+    }
+
+    if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $errors[] = 'email';
     }
 
@@ -63,26 +72,40 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pageKey === 'contact') {
     }
 
     if ($errors !== []) {
-        $_SESSION['contact_form'] = compact('name', 'email', 'topic', 'message');
+        $_SESSION['contact_form'] = compact('name', 'whatsapp', 'address', 'email', 'topic', 'message');
         redirect('kontak?error=validation');
     }
 
-    $mailer = new ContactMailer();
-    $sent = $mailer->send([
-        'name' => $name,
-        'email' => $email,
-        'topic' => $topic,
-        'message' => $message,
-    ]);
+    $lines = [
+        'Halo ASH & Partners, saya ingin konsultasi hukum.',
+        '',
+        'Nama: ' . $name,
+        'No. Hp/WhatsApp: ' . $whatsapp,
+        'Alamat: ' . $address,
+        'Topik: ' . $topic,
+    ];
+
+    if ($email !== '') {
+        $lines[] = 'Email: ' . $email;
+    }
+
+    $lines[] = '';
+    $lines[] = 'Pesan:';
+    $lines[] = $message;
+
+    $template = implode("\n", $lines);
+    $whatsappLink = (string) config('contact.whatsapp_link', '');
+
+    if ($whatsappLink === '') {
+        $_SESSION['contact_form'] = compact('name', 'whatsapp', 'address', 'email', 'topic', 'message');
+        redirect('kontak?error=send');
+    }
 
     unset($_SESSION['contact_form']);
 
-    if ($sent) {
-        redirect('kontak?sent=1');
-    }
-
-    $_SESSION['contact_form'] = compact('name', 'email', 'topic', 'message');
-    redirect('kontak?error=send');
+    $separator = str_contains($whatsappLink, '?') ? '&' : '?';
+    header('Location: ' . $whatsappLink . $separator . 'text=' . rawurlencode($template));
+    exit;
 }
 
 $meta = $pageKey === '404'

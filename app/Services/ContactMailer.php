@@ -11,6 +11,17 @@ final class ContactMailer
      */
     public function send(array $data): bool
     {
+        $emailSent = $this->sendViaConfiguredMail($data);
+        $whatsappSent = $this->sendViaWhatsApp($data);
+
+        return $emailSent || $whatsappSent;
+    }
+
+    /**
+     * @param array{name:string,email:string,topic:string,message:string} $data
+     */
+    private function sendViaConfiguredMail(array $data): bool
+    {
         $driver = (string) config('mail.driver', 'mail');
 
         if ($driver === 'log') {
@@ -66,6 +77,47 @@ final class ContactMailer
     /**
      * @param array{name:string,email:string,topic:string,message:string} $data
      */
+    private function sendViaWhatsApp(array $data): bool
+    {
+        $enabled = filter_var(config('mail.whatsapp.enabled', false), FILTER_VALIDATE_BOOL);
+
+        if (!$enabled) {
+            return false;
+        }
+
+        $endpoint = trim((string) config('mail.whatsapp.endpoint', ''));
+        $recipient = trim((string) config('mail.whatsapp.recipient', ''));
+        $apiKey = trim((string) config('mail.whatsapp.api_key', ''));
+
+        if ($endpoint === '' || $recipient === '') {
+            return false;
+        }
+
+        $payload = [
+            'recipient' => $recipient,
+            'sender_name' => (string) config('mail.whatsapp.sender_name', config('name')),
+            'message' => $this->buildWhatsAppMessage($data),
+            'contact' => [
+                'name' => $data['name'],
+                'email' => $data['email'],
+                'topic' => $data['topic'],
+            ],
+        ];
+
+        $headers = [
+            'Content-Type: application/json',
+        ];
+
+        if ($apiKey !== '') {
+            $headers[] = 'Authorization: Bearer ' . $apiKey;
+        }
+
+        return $this->postJson($endpoint, $payload, $headers);
+    }
+
+    /**
+     * @param array{name:string,email:string,topic:string,message:string} $data
+     */
     private function buildBody(array $data): string
     {
         $lines = [
@@ -86,6 +138,51 @@ final class ContactMailer
         ];
 
         return implode("\n", $lines);
+    }
+
+    /**
+     * @param array{name:string,email:string,topic:string,message:string} $data
+     */
+    private function buildWhatsAppMessage(array $data): string
+    {
+        $lines = [
+            'Pesan baru dari formulir kontak website',
+            'Nama: ' . $data['name'],
+            'Email: ' . $data['email'],
+            'Topik: ' . $data['topic'],
+            '',
+            'Pesan:',
+            $data['message'],
+        ];
+
+        return implode("\n", $lines);
+    }
+
+    /**
+     * @param array<string, mixed> $payload
+     * @param array<int, string> $headers
+     */
+    private function postJson(string $endpoint, array $payload, array $headers = []): bool
+    {
+        $body = json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+
+        if ($body === false) {
+            return false;
+        }
+
+        $context = stream_context_create([
+            'http' => [
+                'method' => 'POST',
+                'header' => implode("\r\n", $headers),
+                'content' => $body,
+                'timeout' => 10,
+                'ignore_errors' => true,
+            ],
+        ]);
+
+        $result = @file_get_contents($endpoint, false, $context);
+
+        return $result !== false;
     }
 
     private function encodeAddress(string $name, string $email): string

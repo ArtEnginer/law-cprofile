@@ -17,7 +17,7 @@ return [
         'address' => 'Gedung Forum Nine (Plaza CIMB Niaga) Lt. 9, Jl. Imam Bonjol No. 9, Medan 20112',
         'address_short' => 'Gedung Forum Nine, Jl. Imam Bonjol No.9, Medan',
         'hours' => 'Sen–Jum, 09:00–17:00 WIB',
-        'website' => 'ash-partners.com',
+        'website' => 'ashpartner.com',
     ],
     'routes' => [
         '' => 'home',
