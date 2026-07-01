@@ -6,7 +6,7 @@ return [
     'name' => 'ASH & Partners',
     'tagline' => 'Law Firm · Est. 2009',
     'description' => 'ASH & Partners — Kantor Hukum Profesional di Medan sejak 2009.',
-    'base_url' => '/LAWYERS',
+    'base_url' => '/law-cprofile',
     'default_lang' => 'id',
     'default_theme' => 'dark',
     'contact' => [

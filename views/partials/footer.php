@@ -1,11 +1,13 @@
 <footer class="bg-ink-950 border-t border-white/5 pt-16 pb-8">
   <div class="max-w-7xl mx-auto px-6 md:px-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
     <div>
-      <div class="flex items-center gap-3 mb-4">
-        <div class="w-10 h-10 rounded-full border border-brass-400 flex items-center justify-center">
-          <span class="font-display text-brass-400">AS</span>
-        </div>
-        <p class="font-display text-mist text-lg"><?= e(config('name')) ?></p>
+      <div class="mb-4">
+        <?php
+        $logoClass = 'w-32 sm:w-36';
+        $logoWrapperClass = 'bg-white rounded-lg shadow-sm';
+        $logoImgClass = 'block w-full h-auto object-contain';
+        require ROOT_PATH . '/views/partials/logo.php';
+        ?>
       </div>
       <p class="text-mist/40 text-sm leading-relaxed"><?= e(t('footer.about')) ?></p>
     </div>
