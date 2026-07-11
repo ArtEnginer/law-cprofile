@@ -3,8 +3,8 @@
     <div>
       <div class="mb-4">
         <?php
-        $logoClass = 'w-32 sm:w-36';
-        $logoWrapperClass = 'bg-white rounded-lg shadow-sm';
+        $logoClass = 'w-16 h-16 md:w-20 md:h-20';
+        $logoWrapperClass = 'rounded-full bg-white border border-white/10 shadow-sm p-2 flex items-center justify-center';
         $logoImgClass = 'block w-full h-auto object-contain';
         require ROOT_PATH . '/views/partials/logo.php';
         ?>

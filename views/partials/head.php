@@ -33,4 +33,4 @@
     }
   }
 </script>
-<link rel="stylesheet" href="<?= asset('css/main.css') ?>?v=3">
+<link rel="stylesheet" href="<?= asset('css/main.css') ?>?v=5">

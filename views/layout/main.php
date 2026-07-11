@@ -12,7 +12,7 @@
       <div class="page-loader__logo" aria-hidden="true">
         <?php
         $logoClass = 'w-52 sm:w-64';
-        $logoWrapperClass = 'bg-white rounded-xl shadow-xl';
+        $logoWrapperClass = 'bg-white rounded-full p-6 shadow-xl aspect-square flex items-center justify-center';
         $logoImgClass = 'block w-full h-auto object-contain';
         require ROOT_PATH . '/views/partials/logo.php';
         ?>

@@ -8,8 +8,8 @@
       require ROOT_PATH . '/views/partials/logo.php';
       ?>
       <div class="leading-tight min-w-0 hidden sm:block">
-        <p class="font-display font-semibold text-mist text-[0.95rem] md:text-base tracking-wide truncate"><?= e(config('name')) ?></p>
-        <p class="text-[9px] tracking-[0.3em] text-brass-400 uppercase truncate"><?= e(config('tagline')) ?></p>
+        <p class="font-display font-semibold text-mist text-[0.95rem] md:text-base tracking-wide truncate">LAW FIRM</p>
+        <p class="text-[9px] tracking-[0.3em] text-brass-400 uppercase truncate">ASH & PARTNER</p>
       </div>
     </a>
 

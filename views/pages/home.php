@@ -2,7 +2,7 @@
 $marqueeItems = $contentRepo->getMarquee($lang);
 ?>
 <section class="hero-home relative bg-ink-950 overflow-hidden min-h-[92vh] flex items-center justify-center">
-  <div class="hero-bg" aria-hidden="true" style="background-image: url('<?= e(asset('images/hero/hero-law-bg.jpg')) ?>')"></div>
+  <div class="hero-bg" aria-hidden="true" style="background-image: url('<?= e(asset('images/hero/hero-law-bg-2.jpeg')) ?>')"></div>
   <div class="hero-bg-overlay" aria-hidden="true"></div>
   <div class="mesh"></div>
   <div class="noise"></div>
@@ -46,7 +46,7 @@ $marqueeItems = $contentRepo->getMarquee($lang);
     <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 max-w-3xl mx-auto reveal">
       <?php
       $stats = [
-          ['target' => 2009, 'label' => t('hero.stat1'), 'suffix' => ''],
+          ['target' => 2018, 'label' => t('hero.stat1'), 'suffix' => ''],
           ['target' => 15, 'label' => t('hero.stat2'), 'suffix' => '+'],
           ['target' => 11, 'label' => t('hero.stat3'), 'suffix' => '+'],
           ['target' => 16, 'label' => t('hero.stat4'), 'suffix' => ''],

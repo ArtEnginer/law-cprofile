@@ -21,10 +21,10 @@ $teamImg = static function (array $member): string {
         <?php if ($partners): ?>
         <div class="grid sm:grid-cols-2 gap-5 mb-8">
             <?php foreach ($partners as $member): ?>
-            <article class="team-card card reveal rounded-2xl overflow-hidden group flex">
+            <article class="team-card card reveal rounded-2xl overflow-hidden group flex flex-col">
 
                 <!-- Foto -->
-                <div class="w-24 sm:w-36 md:w-44 shrink-0 overflow-hidden">
+                <div class="w-full h-48 md:h-64 shrink-0 overflow-hidden">
                     <img
                         src="<?= e($teamImg($member)) ?>"
                         alt="<?= e($member['name']) ?>"
@@ -58,10 +58,10 @@ $teamImg = static function (array $member): string {
         <?php if ($support): ?>
         <div class="grid sm:grid-cols-2 gap-5">
             <?php foreach ($support as $member): ?>
-            <article class="team-card card reveal rounded-2xl overflow-hidden group flex">
+            <article class="team-card card reveal rounded-2xl overflow-hidden group flex flex-col">
 
                 <!-- Foto -->
-                <div class="w-24 sm:w-36 md:w-44 shrink-0 overflow-hidden">
+                <div class="w-full h-48 md:h-64 shrink-0 overflow-hidden">
                     <img
                         src="<?= e($teamImg($member)) ?>"
                         alt="<?= e($member['name']) ?>"
